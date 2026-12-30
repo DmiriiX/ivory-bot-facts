@@ -131,6 +131,9 @@ def max_send(post, image):
     return call(url, {"text": text, "attachments": attachments, "notify": True}, {"Authorization": os.environ["MAX_BOT_TOKEN"]})
 
 def due(state, now):
+    # Reserve 31 December 2026 for the one-off New Year greeting.
+    if FACTS and now.date().isoformat() == "2026-12-31":
+        return False
     if FACTS and now.weekday() != 3:
         return False
     start, end = (19, 24) if FACTS else (11, 20)
